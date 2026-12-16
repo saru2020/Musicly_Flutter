@@ -1,30 +1,99 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:musicly/main.dart';
 
+class _FakeAudioCache extends AudioCache {
+  @override
+  Future<Uri> load(String fileName) async => Uri.file('/test-cache/$fileName');
+}
+
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  const channel = MethodChannel('xyz.luan/audioplayers');
+  final calls = <MethodCall>[];
+
+  setUp(() {
+    calls.clear();
+    AudioCache.instance = _FakeAudioCache();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+  });
+
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null);
+  });
+
+  List<String> methods() => calls.map((call) => call.method).toList();
+
+  Color? tileColour(WidgetTester tester, IconData icon) {
+    final tile = tester.widget<Container>(find.ancestor(
+        of: find.byIcon(icon),
+        matching: find.byWidgetPredicate(
+            (w) => w is Container && w.decoration is BoxDecoration)));
+    return (tile.decoration! as BoxDecoration).color;
+  }
+
+  testWidgets('shows the four sounds and the master volume toggle',
+      (tester) async {
     await tester.pumpWidget(const MyApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('Musicly'), findsOneWidget);
+    for (final icon in [
+      Icons.fireplace,
+      Icons.water_drop_sharp,
+      Icons.thunderstorm,
+      Icons.wind_power,
+    ]) {
+      expect(find.byIcon(icon), findsOneWidget);
+    }
+    expect(find.byType(Slider), findsNWidgets(4));
+    expect(find.byIcon(Icons.volume_up), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('tapping a sound plays it and tapping again pauses it',
+      (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    await tester.tap(find.byIcon(Icons.thunderstorm));
+    await tester.pump();
+    expect(methods(), contains('resume'));
+    expect(tileColour(tester, Icons.thunderstorm), Colors.red);
+
+    calls.clear();
+    await tester.tap(find.byIcon(Icons.thunderstorm));
+    await tester.pump();
+    expect(methods(), contains('pause'));
+    expect(methods(), isNot(contains('resume')));
+    expect(tileColour(tester, Icons.thunderstorm), Colors.white);
+  });
+
+  testWidgets('the master toggle mutes every sound', (tester) async {
+    await tester.pumpWidget(const MyApp());
+    calls.clear();
+
+    await tester.tap(find.byIcon(Icons.volume_up));
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.byIcon(Icons.volume_off), findsOneWidget);
+    final volumes = calls.where((call) => call.method == 'setVolume');
+    expect(volumes, hasLength(4));
+    expect(volumes.map((call) => (call.arguments as Map)['volume']),
+        everyElement(0.0));
+  });
+
+  testWidgets('a slider sets the volume of its sound', (tester) async {
+    await tester.pumpWidget(const MyApp());
+
+    tester.widget<Slider>(find.byType(Slider).first).onChanged!(30);
+    await tester.pump();
+
+    final volume = calls.lastWhere((call) => call.method == 'setVolume');
+    expect((volume.arguments as Map)['volume'], 0.3);
   });
 }
