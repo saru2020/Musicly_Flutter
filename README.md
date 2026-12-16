@@ -3,6 +3,11 @@ Flutter app/version of Noisli's core functionality!
 
 note: NO affiliation to [Noisli](https://www.noisli.com/)
 
+## Documentation
+
+- [Project analysis](docs/PROJECT_ANALYSIS.md): what the app is, how it is built and its main risks. Detailed version: [PROJECT_ANALYSIS_DETAILED.md](docs/PROJECT_ANALYSIS_DETAILED.md).
+- [Improvement plan](docs/IMPROVEMENT_PLAN.md): prioritised fixes and upgrades. Detailed version: [IMPROVEMENT_PLAN_DETAILED.md](docs/IMPROVEMENT_PLAN_DETAILED.md).
+
 <br/>
 
 [Abstractly on Flutter](https://saru2020.blogspot.com/2023/02/abstractly-on-flutter.html), a short read!
@@ -47,6 +52,13 @@ note: NO affiliation to [Noisli](https://www.noisli.com/)
 <br/>
 <br/>
 
+<i>The Flutter project is in the `musicly` folder, so run the commands below from there:</i>
+
+```
+cd musicly
+```
+
+<br/>
 <i>To resolve dependencies:</i>
 
 ```
@@ -59,6 +71,9 @@ flutter pub get
 ```
 flutter run
 ```
+
+<br/>
+<i>The web build works with Flutter 3.44.6. The Android project has to be migrated before it builds again, and iOS and macOS were not checked; see the [improvement plan](docs/IMPROVEMENT_PLAN.md).</i>
 
 <br/>
 
