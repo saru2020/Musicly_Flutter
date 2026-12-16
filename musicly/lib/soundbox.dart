@@ -6,14 +6,14 @@ class SoundBox extends StatefulWidget {
   late Data data;
   double currentSliderValue = 60;
   bool isPlaying = false;
+  bool isMuted = false;
   final player = AudioPlayer();
 
+  double get volumeLevel => isMuted ? 0 : currentSliderValue / 100;
+
   void volume(bool isOn) async {
-    if (isOn) {
-      await player.setVolume(1);
-    } else {
-      await player.setVolume(0);
-    }
+    isMuted = !isOn;
+    await player.setVolume(volumeLevel);
   }
 
   SoundBox({super.key, required this.data});
@@ -30,6 +30,8 @@ class _SoundBoxState extends State<SoundBox> {
       widget.isPlaying = false;
       // setState(() {}); //this piece of code refreshes the current component
     } else {
+      await widget.player.setReleaseMode(ReleaseMode.loop);
+      await widget.player.setVolume(widget.volumeLevel);
       await widget.player.resume();
       widget.isPlaying = true;
     }
@@ -37,7 +39,7 @@ class _SoundBoxState extends State<SoundBox> {
   }
 
   Future<void> updateVolume() async {
-    return await widget.player.setVolume(widget.currentSliderValue / 100);
+    return await widget.player.setVolume(widget.volumeLevel);
   }
 
   Color myColor() {
