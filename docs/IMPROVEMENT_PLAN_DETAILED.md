@@ -17,7 +17,7 @@ Musicly is a finished demo that the README and a blog post point to. Archiving i
 - Benefit: the app behaves like the React Native version it replaces.
 - Effort S. Risk: low; the change is limited to `SoundBox`. Dependencies: none.
 - Acceptance: widget tests with a mocked `xyz.luan/audioplayers` channel show the loop mode, the starting level and the levels after mute and unmute; the same tests fail on `main`.
-- Status: Addressed in PR-PLACEHOLDER(fix/sound-loop-and-volume).
+- Status: Addressed in [#2](https://github.com/saru2020/Musicly_Flutter/pull/2).
 
 ### IMP-04 Remove the asset entry for the missing Images directory (P2)
 
@@ -26,7 +26,7 @@ Musicly is a finished demo that the README and a blog post point to. Archiving i
 - Benefit: one analyzer warning and the misleading error line go away.
 - Effort S. Risk: none; the bundled assets of a web build are byte for byte the same. Dependencies: none.
 - Acceptance: `flutter analyze` reports 6 issues instead of 7 and the build output has no "unable to find directory entry" line.
-- Status: Addressed in PR-PLACEHOLDER(fix/missing-asset-entry).
+- Status: Addressed in [#3](https://github.com/saru2020/Musicly_Flutter/pull/3).
 
 ## Testing
 
@@ -37,7 +37,7 @@ Musicly is a finished demo that the README and a blog post point to. Archiving i
 - Benefit: `flutter test` passes and catches regressions without playing audio.
 - Effort S. Risk: none; test code only. Dependencies: none.
 - Acceptance: `flutter test` passes on the branch with Flutter 3.44.6.
-- Status: Addressed in PR-PLACEHOLDER(ci/add-checks).
+- Status: Addressed in [#1](https://github.com/saru2020/Musicly_Flutter/pull/1).
 
 ### IMP-09 Check playback on a device or emulator (P3)
 
@@ -56,7 +56,7 @@ Musicly is a finished demo that the README and a blog post point to. Archiving i
 - Benefit: every change is analysed, tested and compiled for the web. It deploys nothing.
 - Effort S. Risk: low. Dependencies: IMP-02, which is in the same pull request so the workflow passes from the start.
 - Acceptance: the workflow passes on its own pull request.
-- Status: Addressed in PR-PLACEHOLDER(ci/add-checks).
+- Status: Addressed in [#1](https://github.com/saru2020/Musicly_Flutter/pull/1).
 
 ### IMP-10 Move widget state into State objects and make the analyzer strict (P2)
 
