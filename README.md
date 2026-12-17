@@ -73,6 +73,7 @@ flutter run
 ```
 
 <br/>
+
 <i>The web build works with Flutter 3.44.6. The Android project has to be migrated before it builds again, and iOS and macOS were not checked; see the [improvement plan](docs/IMPROVEMENT_PLAN.md).</i>
 
 <br/>

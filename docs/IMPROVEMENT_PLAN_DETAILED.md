@@ -142,7 +142,7 @@ Musicly is a finished demo that the README and a blog post point to. Archiving i
 - Change: add the documents in `docs/`, a Documentation section in the README, the `cd musicly` step and a note on platform status. Later, replace `musicly/README.md` with a pointer to the root README.
 - Effort S. Risk: none. Dependencies: none.
 - Acceptance: a newcomer can build the web app from the README alone.
-- Status: Addressed in PR-PLACEHOLDER(docs/project-analysis), except for `musicly/README.md`.
+- Status: Addressed alongside these documents, except for `musicly/README.md`.
 
 ## Open issues
 

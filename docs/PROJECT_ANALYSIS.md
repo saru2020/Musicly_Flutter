@@ -6,7 +6,7 @@ The app is four Dart files in `musicly/lib` on top of `audioplayers` 3.0.1, with
 
 With Flutter 3.44.6 the web build works, `flutter analyze` reports 7 issues and the only test, the unchanged template counter test, fails. The top risks:
 
-- The Android project applies Flutter's Gradle plugin in the old imperative way, which Flutter 3.44.6 rejects, and it uses Gradle 7.5 and Kotlin 1.7, both past end of life.
+- The Android project applies Flutter's Gradle plugin in the old imperative way, which Flutter 3.44.6 rejects, and it uses Gradle 7.5 and Kotlin 1.7, both past end of life. No Android, iOS or macOS build could be run for this analysis.
 - Sounds stop at the end of their file while the tile still shows them playing, and the master toggle resets every slider to full volume.
 - Dependencies are far behind (`audioplayers` 3.0.1 against 6.8.1), with no lockfile, no working tests and no CI.
 
